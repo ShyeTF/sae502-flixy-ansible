@@ -2,3 +2,14 @@
 - name: Recharger les exports
   ansible.builtin.command: exportfs -ra
   changed_when: true
+
+# un conteneur qui monte data_path garde l'ancien systeme de fichiers apres un
+# remontage : on relance ceux qui tournent (Radarr/qBittorrent ou api/worker)
+- name: Redemarrer les conteneurs qui utilisent data_path
+  ansible.builtin.shell: |
+    set -o pipefail
+    ids=$(docker ps -q --filter volume={{ data_path }})
+    [ -z "$ids" ] || docker restart $ids
+  args:
+    executable: /bin/bash
+  changed_when: true

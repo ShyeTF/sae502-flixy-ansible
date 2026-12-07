@@ -4,21 +4,56 @@
     name: nfs-common
     state: present
 
+# source du montage selon le mode (NAS ou disque de vm-media)
+- name: Source du partage
+  ansible.builtin.set_fact:
+    nfs_source: "{{ (nas_ip ~ ':' ~ nas_export) if nas_stockage | bool else (media_ip ~ ':' ~ data_path) }}"
+    nfs_options: "{{ nas_mount_opts if nas_stockage | bool else nfs_mount_opts }}"
+    nfs_monte: "{{ ansible_facts.mounts | selectattr('mount', 'equalto', data_path) | list }}"
+
 - name: Point de montage
   ansible.builtin.file:
     path: "{{ data_path }}"
     state: directory
     mode: "0755"
-  # une fois monte, ce sont les droits de vm-media qui s'appliquent : on ne touche plus
-  when: not (ansible_facts.mounts | selectattr('mount', 'equalto', data_path) | list)
+  # une fois monte, ce sont les droits du serveur qui s'appliquent : on ne touche plus
+  when: nfs_monte | length == 0
+
+# changement de mode (vm-media -> NAS) : l'ancien montage est demonte d'abord.
+# umount -l : vm-media a deja retire son export (play precedent), un umount normal
+# d'un montage "hard" dont le serveur ne repond plus peut rester bloque
+- name: Demonter l'ancien partage si la source a change
+  ansible.builtin.command: umount -l {{ data_path }}
+  changed_when: true
+  when:
+    - nfs_monte | length > 0
+    - nfs_monte[0].device != nfs_source
 
 - name: Montage NFS de {{ data_path }}
   ansible.posix.mount:
     path: "{{ data_path }}"
-    src: "{{ media_ip }}:{{ data_path }}"
+    src: "{{ nfs_source }}"
     fstype: nfs4
-    opts: "{{ nfs_mount_opts }}"
+    opts: "{{ nfs_options }}"
     state: mounted
+  notify: Redemarrer les conteneurs qui utilisent data_path
+
+# les conteneurs gardent l'ancien montage tant qu'ils ne sont pas relances
+- name: Appliquer les handlers (conteneurs)
+  ansible.builtin.meta: flush_handlers
+
+# sous-dossiers sur le NAS (avec l'ancien mode, c'est serveur.yml qui les cree)
+- name: Sous-dossiers sur le partage du NAS (films, downloads, import, demo)
+  ansible.builtin.file:
+    path: "{{ data_path }}/{{ item }}"
+    state: directory
+    owner: "{{ flixy_uid }}"
+    group: "{{ flixy_gid }}"
+    mode: "{{ data_mode }}"
+  loop: "{{ nfs_sous_dossiers }}"
+  when:
+    - nas_stockage | bool
+    - "'media' in group_names"
 
 # --- controles demandes : point de montage + ecriture avec l'uid des conteneurs ---
 - name: Controle - point de montage {{ data_path }}

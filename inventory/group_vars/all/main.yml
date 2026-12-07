@@ -44,10 +44,23 @@ demo_path: "{{ data_path }}/demo"       # fichiers de la demo de secours
 compose_dir: /opt/flixy                 # vm-app
 media_compose_dir: /opt/flixy-media     # vm-media
 
-# NFSv4, export vers vm-app uniquement
+# NFSv4, export vers vm-app uniquement (mode sans NAS, nas_stockage: false)
 nfs_export_client: "{{ app_ip }}"
 nfs_export_options: "rw,sync,no_subtree_check,root_squash"
 nfs_mount_opts: "nfsvers=4.2,_netdev"
+
+# ---------------------------------------------------------------------------
+# Stockage des films sur le NAS de Leo (Synology "Nebulon"), demande du 07/12/2026
+# Partage dedie a la SAE, cree dans DSM (voir docs/nas.md), exporte en NFS vers
+# vm-media et vm-app seulement. A true : les deux VM montent ce partage sur
+# data_path (qBittorrent telecharge dedans, Radarr importe depuis), vm-media
+# n'exporte plus son disque. A false : ancien mode (disque de vm-media -> vm-app).
+# Aucun autre partage du NAS n'est utilise.
+# ---------------------------------------------------------------------------
+nas_stockage: false
+nas_ip: 192.168.1.110
+nas_export: /volume1/sae502-flixy
+nas_mount_opts: "nfsvers=4.1,_netdev,hard"     # DSM 7 : NFSv4.1 maximum
 
 # ---------------------------------------------------------------------------
 # Images

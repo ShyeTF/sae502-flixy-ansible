@@ -1,10 +1,20 @@
 ---
 # tasks file for nfs
-# Le meme role sert aux deux VM : export sur vm-media, montage sur vm-app.
-- name: Partie serveur (vm-media)
+# Deux modes (variable nas_stockage) :
+#  - false : export du disque de vm-media, montage sur vm-app
+#  - true  : partage NFS du NAS monte sur les deux VM, vm-media n'exporte plus rien
+- name: Partie serveur (vm-media, sans NAS)
   ansible.builtin.include_tasks: serveur.yml
-  when: "'media' in group_names"
+  when:
+    - "'media' in group_names"
+    - not nas_stockage | bool
 
-- name: Partie client (vm-app)
+- name: Plus d'export depuis vm-media (films sur le NAS)
+  ansible.builtin.include_tasks: sans_export.yml
+  when:
+    - "'media' in group_names"
+    - nas_stockage | bool
+
+- name: Partie client (vm-app, et vm-media avec le NAS)
   ansible.builtin.include_tasks: client.yml
-  when: "'app' in group_names"
+  when: "'app' in group_names or nas_stockage | bool"
