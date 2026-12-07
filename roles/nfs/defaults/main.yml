@@ -6,3 +6,6 @@ nfs_sous_dossiers:
   - downloads/radarr
   - import
   - demo
+
+# montage temporaire du NAS sur vm-media, le temps de recopier les medias (1er passage)
+nas_montage_temporaire: /mnt/sae502-nas

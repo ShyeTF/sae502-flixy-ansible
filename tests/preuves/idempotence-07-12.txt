@@ -1,0 +1,10 @@
+# deploy.yml du 07/12/2026, avec l'indexeur Internet Archive (SAE), le script de renommage et nas_stockage: false
+PLAY RECAP *********************************************************************
+vm-app                     : ok=64   changed=0    unreachable=0    failed=0    skipped=28   rescued=0    ignored=0   
+vm-media                   : ok=104  changed=0    unreachable=0    failed=0    skipped=43   rescued=0    ignored=0   
+
+# passage suivant, sans rien changer
+PLAY RECAP *********************************************************************
+vm-app                     : ok=64   changed=0    unreachable=0    failed=0    skipped=28   rescued=0    ignored=0   
+vm-media                   : ok=104  changed=0    unreachable=0    failed=0    skipped=43   rescued=0    ignored=0   
+

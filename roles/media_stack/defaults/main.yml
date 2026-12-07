@@ -43,8 +43,10 @@ radarr_script_grab:
 # preferences qBittorrent imposees par API (le fichier .conf n'est pose qu'une fois)
 # - gestion auto des torrents : la categorie radarr range dans downloads/radarr
 # - Radarr (script de renommage) et l'hote passent sans login, rien d'autre
+# - extension .!qB sur les fichiers incomplets : Radarr ne les prend pas pour des films
 qbittorrent_preferences:
   auto_tmm_enabled: true
+  incomplete_files_ext: true
   bypass_auth_subnet_whitelist_enabled: true
   # qBittorrent stocke la liste une IP par ligne
   bypass_auth_subnet_whitelist: "{{ media_docker_gateway }}/32\n{{ media_docker_ips.radarr }}/32"

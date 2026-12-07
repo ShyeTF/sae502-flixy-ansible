@@ -1,0 +1,101 @@
+== releve du 07/12/2026 11:33 sur vm-media
+
+== 1. Prowlarr : indexeur
+  1 Internet Archive (SAE) | definition internetarchive-sae | actif True
+
+== 2. Prowlarr : recherche (API /search, comme Radarr)
+-- recherche : Cosmos Laundromat 2015
+   2 resultats, les 5 premiers :
+     Cosmos Laundromat: First Cycle (2015) | 0.28 Go | Internet Archive (SAE)
+     Cosmos Laundromat First Cycle (2015) | 0.44 Go | Internet Archive (SAE)
+-- recherche : Big Buck Bunny 2008
+   17 resultats, les 5 premiers :
+     Big Buck Bunny | 0.44 Go | Internet Archive (SAE)
+     Big Buck Bunny | 0.49 Go | Internet Archive (SAE)
+     Big Buck Bunny - FULL HD 60 FPS (2008) | 0.39 Go | Internet Archive (SAE)
+     Big Buck Bunny (Project Peach) (2008) | 2.48 Go | Internet Archive (SAE)
+     big buck bunny (2008) | 0.71 Go | Internet Archive (SAE)
+-- recherche : Night of the Living Dead 1968
+   41 resultats, les 5 premiers :
+     Night Of The Living Dead (1968) | 4.84 Go | Internet Archive (SAE)
+     Night of the Living Dead (1968) | 1.17 Go | Internet Archive (SAE)
+     Night of the Living Dead (1968) - restored | 2.41 Go | Internet Archive (SAE)
+     Night of the Living Dead iPod and Flash video versions (1968) | 2.19 Go | Internet Archive (SAE)
+     Night Of The Living Dead (with spanish subtitles) (1968) | 1.42 Go | Internet Archive (SAE)
+
+== 3. Radarr : historique (grab -> import)
+  2026-12-07T10:19:39Z downloadFolderImported | Night of the Living Dead (1968) |  /data/flixy/films/Night of the Living Dead (1968)/Night of the Living Dead (1968) HDTV-720p.mp4
+  2026-12-07T10:16:53Z grabbed | Night Of The Living Dead (1968) | Internet Archive (SAE) (Prowlarr) 
+  2026-12-07T10:16:24Z downloadFailed | Night Of The Living Dead ( 1968) ORIGINAL TRAILER [ HD 1080p] (1968) | Internet Archive (SAE) (Prowlarr) 
+  2026-12-07T10:15:19Z grabbed | Night Of The Living Dead ( 1968) ORIGINAL TRAILER [ HD 1080p] (1968) | Internet Archive (SAE) (Prowlarr) 
+  2026-12-07T10:10:08Z downloadFolderImported | Big Buck Bunny (2008) |  /data/flixy/films/Big Buck Bunny (2008)/Big Buck Bunny (2008) HDTV-720p.mp4
+  2026-12-07T10:05:35Z grabbed | big buck bunny 720p h264 (2008) | Internet Archive (SAE) (Prowlarr) 
+  2026-12-07T09:52:38Z downloadFolderImported | Cosmos Laundromat - First Cycle |  /data/flixy/films/Cosmos Laundromat (2015)/Cosmos Laundromat (2015) HDTV-1080p.mp4
+  2026-12-07T09:49:52Z grabbed | Cosmos Laundromat First Cycle (2015) | Internet Archive (SAE) (Prowlarr) 
+  2026-11-12T12:51:19Z downloadFolderImported | Sintel.2010.1080p |  /data/flixy/films/Sintel (2010)/Sintel (2010) WEBDL-1080p.mkv
+
+== 4. Radarr : films de la bibliotheque
+  Sintel 2010 | fichier : /data/flixy/films/Sintel (2010)/Sintel (2010) WEBDL-1080p.mkv
+  Cosmos Laundromat 2015 | fichier : /data/flixy/films/Cosmos Laundromat (2015)/Cosmos Laundromat (2015) HDTV-1080p.mp4
+  Big Buck Bunny 2008 | fichier : /data/flixy/films/Big Buck Bunny (2008)/Big Buck Bunny (2008) HDTV-720p.mp4
+  Night of the Living Dead 1968 | fichier : /data/flixy/films/Night of the Living Dead (1968)/Night of the Living Dead (1968) HDTV-720p.mp4
+
+== 5. qBittorrent : torrents
+  Big Buck Bunny (2008) | stalledUP | 100 % | 242 Mo telecharges | radarr | /data/flixy/downloads/radarr/big-buck-bunny-720p-h264_202403
+  Night of the Living Dead (1968) | stalledUP | 100 % | 1903 Mo telecharges | radarr | /data/flixy/downloads/radarr/Night_Of_The_Living_Dead_raw_HD_WS
+  Cosmos Laundromat (2015) | stalledUP | 100 % | 440 Mo telecharges | radarr | /data/flixy/downloads/cosmos-laundromat-first-cycle_202601
+
+== 6. stockage de /data/flixy
+  (pas un montage : disque local de vm-media)
+/dev/sda1        96G  7.1G   84G   8% /
+
+== 7. ls -lR /data/flixy/films et downloads
+/data/flixy/downloads:
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 10:50 cosmos-laundromat-first-cycle_202601
+drwxrwsr-x 4 deploy deploy 4096 Dec  7 11:16 radarr
+
+/data/flixy/downloads/cosmos-laundromat-first-cycle_202601:
+-rw-rw-r-- 1 deploy deploy      3698 Dec  7 10:49 Cosmos Laundromat - First Cycle .srt
+-rw-rw-r-- 1 deploy deploy 220087570 Dec  7 10:50 Cosmos Laundromat - First Cycle.ia.mp4
+-rw-rw-r-- 2 deploy deploy 220087570 Dec  7 10:50 Cosmos Laundromat - First Cycle.mp4
+-rw-rw-r-- 1 deploy deploy      5899 Dec  7 10:50 __ia_thumb.jpg
+-rw-rw-r-- 1 deploy deploy     28672 Dec  7 10:50 cosmos-laundromat-first-cycle_202601_meta.sqlite
+-rw-rw-r-- 1 deploy deploy      1454 Dec  7 10:50 cosmos-laundromat-first-cycle_202601_meta.xml
+
+/data/flixy/downloads/radarr:
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 11:18 Night_Of_The_Living_Dead_raw_HD_WS
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 11:09 big-buck-bunny-720p-h264_202403
+
+/data/flixy/downloads/radarr/Night_Of_The_Living_Dead_raw_HD_WS:
+-rw-rw-r-- 2 deploy deploy 1902907166 Dec  7 11:18 NightOfTheLivingDeadRemasteredHD.mp4
+
+/data/flixy/downloads/radarr/big-buck-bunny-720p-h264_202403:
+-rw-rw-r-- 1 deploy deploy      9742 Dec  7 11:05 __ia_thumb.jpg
+-rw-rw-r-- 2 deploy deploy 121075730 Dec  7 11:05 big buck bunny 720p h264.ia.mp4
+-rw-rw-r-- 1 deploy deploy 121075730 Dec  7 11:05 big buck bunny 720p h264.mp4.!qB
+-rw-rw-r-- 1 deploy deploy     20480 Dec  7 11:09 big-buck-bunny-720p-h264_202403_meta.sqlite.!qB
+-rw-rw-r-- 1 deploy deploy       924 Dec  7 11:09 big-buck-bunny-720p-h264_202403_meta.xml.!qB
+
+/data/flixy/films:
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 11:10 Big Buck Bunny (2008)
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 10:52 Cosmos Laundromat (2015)
+drwxrwsr-x 2 deploy deploy 4096 Dec  7 11:19 Night of the Living Dead (1968)
+drwxrwsr-x 2 deploy deploy 4096 Nov 12 13:51 Sintel (2010)
+
+/data/flixy/films/Big Buck Bunny (2008):
+-rw-rw-r-- 2 deploy deploy 121075730 Dec  7 11:05 Big Buck Bunny (2008) HDTV-720p.mp4
+
+/data/flixy/films/Cosmos Laundromat (2015):
+-rw-rw-r-- 2 deploy deploy 220087570 Dec  7 10:50 Cosmos Laundromat (2015) HDTV-1080p.mp4
+
+/data/flixy/films/Night of the Living Dead (1968):
+-rw-rw-r-- 2 deploy deploy 1902907166 Dec  7 11:18 Night of the Living Dead (1968) HDTV-720p.mp4
+
+/data/flixy/films/Sintel (2010):
+-rw-rw-r-- 1 deploy deploy 1180090590 Nov 12 13:51 Sintel (2010) WEBDL-1080p.mkv
+
+== 8. logs Radarr (grab, script, import)
+[Info] DownloadService: Report for Cosmos Laundromat (2015) sent to qBittorrent from indexer Internet Archive (SAE) (Prowlarr). Cosmos Laundromat First Cycle (2015) 
+[Info] DownloadService: Report for Big Buck Bunny (2008) sent to qBittorrent from indexer Internet Archive (SAE) (Prowlarr). big buck bunny 720p h264 (2008) 
+[Info] DownloadService: Report for Night of the Living Dead (1968) sent to qBittorrent from indexer Internet Archive (SAE) (Prowlarr). Night Of The Living Dead ( 1968) ORIGINAL TRAILER [ HD 1080p] (1968) 
+[Info] DownloadService: Report for Night of the Living Dead (1968) sent to qBittorrent from indexer Internet Archive (SAE) (Prowlarr). Night Of The Living Dead (1968) 

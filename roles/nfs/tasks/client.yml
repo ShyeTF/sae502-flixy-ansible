@@ -19,6 +19,41 @@
   # une fois monte, ce sont les droits du serveur qui s'appliquent : on ne touche plus
   when: nfs_monte | length == 0
 
+# premier passage sur le NAS (vm-media) : les films deja ranges sur le disque de
+# vm-media sont recopies sur le partage avant de le monter par-dessus, sinon Radarr
+# et qBittorrent ne les retrouvent plus. Rien n'est efface sur vm-media.
+- name: Premier passage sur le NAS - recopie des medias de vm-media
+  when:
+    - nas_stockage | bool
+    - "'media' in group_names"
+    - nfs_monte | length == 0
+  block:
+    - name: Dossier du montage temporaire
+      ansible.builtin.file:
+        path: "{{ nas_montage_temporaire }}"
+        state: directory
+        mode: "0755"
+
+    - name: Montage temporaire du partage du NAS
+      ansible.posix.mount:
+        path: "{{ nas_montage_temporaire }}"
+        src: "{{ nfs_source }}"
+        fstype: nfs4
+        opts: "{{ nfs_options }}"
+        state: ephemeral
+
+    - name: Recopie vers le NAS, hardlinks gardes, fichiers deja presents non touches, de {{ data_path }}  # noqa: command-instead-of-module
+      # copie locale a vm-media (synchronize passerait par le noeud de controle)
+      ansible.builtin.command: >-
+        rsync -aH --ignore-existing --exclude=.test-ecriture-*
+        {{ data_path }}/ {{ nas_montage_temporaire }}/
+      changed_when: true
+
+    - name: Demontage du montage temporaire
+      ansible.posix.mount:
+        path: "{{ nas_montage_temporaire }}"
+        state: unmounted
+
 # changement de mode (vm-media -> NAS) : l'ancien montage est demonte d'abord.
 # umount -l : vm-media a deja retire son export (play precedent), un umount normal
 # d'un montage "hard" dont le serveur ne repond plus peut rester bloque

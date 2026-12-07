@@ -5,8 +5,9 @@
 #  1. user-agent fixe : archive.org ne repond pas a l'user-agent "Prowlarr/..."
 #     (time-out de 60 s), il repond tout de suite a n'importe quel autre
 #  2. seulement les items qui declarent une licence Creative Commons ou domaine
-#     public (champ licenseurl), de type movies et de 5 Go max : pas de film
-#     commercial, pas de coffret DVD de 30 Go
+#     public (champ licenseurl), de type movies, entre 100 Mo et 5 Go et sans
+#     "trailer" dans le titre : pas de film commercial, pas de coffret DVD de
+#     30 Go, pas de bande-annonce
 #  3. titre = "Titre (annee)" pour que Radarr reconnaisse le film
 #  4. l'annee envoyee par Radarr est retiree des mots-cles (elle n'est pas dans le
 #     titre des items d'archive.org), Radarr verifie l'annee lui-meme ensuite
@@ -43,7 +44,7 @@ search:
       args: ["[^a-zA-Z0-9 ]", " "]
 
   inputs:
-    q: "{{ if .Keywords }}title:({{ re_replace .Keywords \"\\s+(18|19|20)\\d{2}\\s*$\" \"\" }}) AND {{ else }}{{ end }}format:(\"Archive BitTorrent\") AND mediatype:(movies) AND licenseurl:(*creativecommons.org*) AND item_size:[1 TO 5000000000]"
+    q: "{{ if .Keywords }}title:({{ re_replace .Keywords \"\\s+(18|19|20)\\d{2}\\s*$\" \"\" }}) AND {{ else }}{{ end }}format:(\"Archive BitTorrent\") AND mediatype:(movies) AND licenseurl:(*creativecommons.org*) AND item_size:[100000000 TO 5000000000] AND NOT title:(trailer OR sample OR teaser)"
     fl[]: "identifier,title,year,mediatype,item_size,downloads,btih,publicdate,licenseurl"
     sort: "-downloads"
     rows: 50

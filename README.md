@@ -123,8 +123,15 @@ Les sorties des deux passages et les preuves de restauration sont gardées dans
 
 ## Médias de démo et repli
 
-Uniquement Big Buck Bunny et Sintel (Blender Foundation, CC BY 3.0) et une vidéo de test
-générée avec ffmpeg. Licences, liens et attribution dans `docs/medias.md`.
+Uniquement des films libres : films de la Blender Foundation (Big Buck Bunny, Sintel,
+Cosmos Laundromat, CC BY) et films du domaine public (Night of the Living Dead, 1968),
+plus une vidéo de test générée avec ffmpeg. Licences, liens et attribution dans
+`docs/medias.md`.
+
+Démo A (vraie recherche) depuis le 07/12/2026 : Prowlarr cherche sur Internet Archive
+avec une définition perso limitée aux licences Creative Commons / domaine public,
+qBittorrent télécharge, Radarr importe et appelle le webhook de l'api. Les films sont
+sur le NAS, dans un partage dédié à la SAÉ (`docs/nas.md`).
 
 Si la recherche ou le téléchargement externe ne marche pas, je passe à une démo de
 secours, présentée comme une démo **de l'import et du webhook**, pas de la recherche :
@@ -139,7 +146,7 @@ ansible.cfg  requirements.yml
 inventory/   hosts.example.yml, group_vars/all/{main.yml, vault.example.yml}
 roles/       common, docker, nfs, media_stack, flixy_app, reverse_proxy, backup
 playbooks/   deploy.yml, backup.yml, restore.yml, teardown.yml
-docs/        medias.md, images.md, radarr.md, sauvegarde-restauration.md, secours.md
+docs/        medias.md, nas.md, images.md, radarr.md, sauvegarde-restauration.md, secours.md
 tests/       README.md (procédures), preuves/ (vraies sorties, sans secrets)
 ```
 
