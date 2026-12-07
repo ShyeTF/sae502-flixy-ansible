@@ -1,0 +1,25 @@
+== partage cree sur le NAS (Volume 1), dossiers du partage sae502-flixy
+-- downloads/radarr
+d 1000:1000 2775 72 downloads/radarr/Night_Of_The_Living_Dead_raw_HD_WS
+f 1000:1000 664 1902907166 downloads/radarr/Night_Of_The_Living_Dead_raw_HD_WS/NightOfTheLivingDeadRemasteredHD.mp4
+d 1000:1000 2775 336 downloads/radarr/big-buck-bunny-720p-h264_202403
+f 1000:1000 664 9742 downloads/radarr/big-buck-bunny-720p-h264_202403/__ia_thumb.jpg
+f 1000:1000 664 121075730 downloads/radarr/big-buck-bunny-720p-h264_202403/big buck bunny 720p h264.mp4.!qB
+f 1000:1000 664 20480 downloads/radarr/big-buck-bunny-720p-h264_202403/big-buck-bunny-720p-h264_202403_meta.sqlite.!qB
+f 1000:1000 664 924 downloads/radarr/big-buck-bunny-720p-h264_202403/big-buck-bunny-720p-h264_202403_meta.xml.!qB
+f 1000:1000 664 121075730 downloads/radarr/big-buck-bunny-720p-h264_202403/big buck bunny 720p h264.ia.mp4
+d 1000:1000 2775 40 downloads/radarr/Nosferatu1922VHS
+f 1000:1000 664 2273066572 downloads/radarr/Nosferatu1922VHS/Nosferatu (1922).mp4
+-- films
+d 1000:1000 2775 70 films/Big Buck Bunny (2008)
+f 1000:1000 664 121075730 films/Big Buck Bunny (2008)/Big Buck Bunny (2008) HDTV-720p.mp4
+d 1000:1000 2775 78 films/Cosmos Laundromat (2015)
+f 1000:1000 664 220087570 films/Cosmos Laundromat (2015)/Cosmos Laundromat (2015) HDTV-1080p.mp4
+d 1000:1000 2775 90 films/Night of the Living Dead (1968)
+f 1000:1000 664 1902907166 films/Night of the Living Dead (1968)/Night of the Living Dead (1968) HDTV-720p.mp4
+d 1000:1000 2775 58 films/Sintel (2010)
+f 1000:1000 664 1180090590 films/Sintel (2010)/Sintel (2010) WEBDL-1080p.mkv
+d 1000:1000 2775 50 films/Nosferatu (1922)
+f 1000:1000 664 2273066572 films/Nosferatu (1922)/Nosferatu (1922) SDTV.mp4
+
+volume1 : 9.7T utilises sur 11T

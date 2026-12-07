@@ -1,0 +1,15 @@
+== 6. nginx (vm-app) : webhook recu de Radarr pour Nosferatu
+192.168.1.55 - - "POST /v1/radarr/webhook HTTP/2.0" 201 0 "-" "Radarr/6.4.4.10685 (alpine 3.24.4)" "-"
+
+== 7. api Flixy
+[Nest] 7  - --     LOG [Radarr] Received webhook event : Download
+[Nest] 7  - -- VERBOSE [HttpResponse] POST /v1/radarr/webhook 201 - 172.18.0.3 - 5ms
+[Nest] 7  - --     LOG [Radarr] GET http://192.168.1.55:7878/api/v3/movie/5 200 166ms
+
+== 8. /data/flixy vu par vm-app
+192.168.1.110:/volume1/sae502-flixy nfs
+Big Buck Bunny (2008)
+Cosmos Laundromat (2015)
+Night of the Living Dead (1968)
+Nosferatu (1922)
+Sintel (2010)

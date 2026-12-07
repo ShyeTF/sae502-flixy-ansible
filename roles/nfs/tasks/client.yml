@@ -9,6 +9,7 @@
   ansible.builtin.set_fact:
     nfs_source: "{{ (nas_ip ~ ':' ~ nas_export) if nas_stockage | bool else (media_ip ~ ':' ~ data_path) }}"
     nfs_options: "{{ nas_mount_opts if nas_stockage | bool else nfs_mount_opts }}"
+    nfs_fstype: "{{ nas_fstype if nas_stockage | bool else 'nfs4' }}"
     nfs_monte: "{{ ansible_facts.mounts | selectattr('mount', 'equalto', data_path) | list }}"
 
 - name: Point de montage
@@ -38,7 +39,7 @@
       ansible.posix.mount:
         path: "{{ nas_montage_temporaire }}"
         src: "{{ nfs_source }}"
-        fstype: nfs4
+        fstype: "{{ nfs_fstype }}"
         opts: "{{ nfs_options }}"
         state: ephemeral
 
@@ -68,7 +69,7 @@
   ansible.posix.mount:
     path: "{{ data_path }}"
     src: "{{ nfs_source }}"
-    fstype: nfs4
+    fstype: "{{ nfs_fstype }}"
     opts: "{{ nfs_options }}"
     state: mounted
   notify: Redemarrer les conteneurs qui utilisent data_path

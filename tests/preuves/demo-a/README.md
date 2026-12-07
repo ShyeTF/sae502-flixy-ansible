@@ -13,8 +13,8 @@ Les heures des logs Radarr, nginx et api sont en UTC (Paris = UTC+1).
 | `01-disque-vm-media-app.txt` | relevé sur vm-app : webhooks reçus par nginx et par l'api |
 
 Étape 01 : les films sont encore sur le disque de vm-media (`nas_stockage: false`),
-le partage du NAS n'existait pas encore. Les étapes suivantes (films téléchargés
-directement sur le NAS) iront dans `02-nas-*`.
+le partage du NAS n'existait pas encore. L'étape 02 (`02-nas-*`) refait la même chaîne avec
+Nosferatu (1922) en téléchargeant directement sur le NAS (`nas_stockage: true`).
 
 Ce qui s'est passé, sans retouche :
 
@@ -30,3 +30,9 @@ Ce qui s'est passé, sans retouche :
   sans intervention.
 - Les 3 webhooks `Download` ont reçu 201. L'ajout au catalogue dépend de la clé TMDB
   qui manque toujours (voir `docs/secours.md`).
+
+Étape 02 (NAS) : aucun horodatage dans ces fichiers (voir les heures dans `docs/nas.md`
+pour le contexte). Nosferatu : recherche Prowlarr, grab de l'item
+`Nosferatu1922VHS` (Public Domain Mark), téléchargement par qBittorrent dans
+`downloads/radarr` du NAS, import Radarr en hardlink dans `films/Nosferatu (1922)/`,
+webhook 201 reçu par nginx et par l'api.

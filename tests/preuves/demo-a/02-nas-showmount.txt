@@ -1,0 +1,8 @@
+== vm-app
+Export list for 192.168.1.110:
+/volume1/big_data     192.168.1.111/24
+/volume1/sae502-flixy 192.168.1.55,192.168.1.54
+== vm-media
+Export list for 192.168.1.110:
+/volume1/big_data     192.168.1.111/24
+/volume1/sae502-flixy 192.168.1.55,192.168.1.54

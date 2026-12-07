@@ -100,6 +100,7 @@ Les films de la démo sont choisis pour que la licence soit vérifiable à la so
 | Cosmos Laundromat (2015) | CC BY, Blender Foundation (film annoncé en CC BY 4.0, site du projet en CC BY 3.0) | https://gooseberry.blender.org/license/ | `cosmos-laundromat-first-cycle_202601` |
 | Big Buck Bunny (2008) | CC BY 3.0, Blender Foundation | https://peach.blender.org/about/ | `big-buck-bunny-720p-h264_202403` |
 | Sintel (2010) | CC BY 3.0, Blender Foundation | https://durian.blender.org/sharing/ | démo de secours (download.blender.org) |
+| Nosferatu (1922) | domaine public (film de 1922, Domaine public mark sur l'item) | https://archive.org/details/Nosferatu1922VHS | `Nosferatu1922VHS` (téléchargé directement sur le NAS) |
 | Night of the Living Dead (1968) | domaine public aux États-Unis : la mention de copyright a été oubliée sur le nouveau carton-titre à la sortie (loi de 1909) | https://blogs.loc.gov/copyright/2020/10/copyright-horror-stories/ | voir `tests/preuves/demo-a/` |
 
 Attribution (CC BY), comme demandé sur https://gooseberry.blender.org/license/ :

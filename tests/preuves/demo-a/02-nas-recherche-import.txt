@@ -1,0 +1,20 @@
+== 1. stockage vu par vm-media (Radarr et qBittorrent)
+192.168.1.110:/volume1/sae502-flixy nfs
+
+== 2. Prowlarr : recherche Nosferatu 1922 (indexeur Internet Archive (SAE))
+50 resultats, les 5 premiers :
+   Nosferatu_DVD_quality (1922) | 4.98 Go | Internet Archive (SAE)
+   Nosferatu (1922) | 0.95 Go | Internet Archive (SAE)
+   Nosferatu | 1.06 Go | Internet Archive (SAE)
+   Nosferatu | 0.5 Go | Internet Archive (SAE)
+   Nosferatu - A Symphony of Terror (1922) | 2.67 Go | Internet Archive (SAE)
+
+== 3. Radarr : historique de Nosferatu (grab puis import)
+   grabbed | Nosferatu - A Symphony of Terror (1922) | Internet Archive (SAE) (Prowlarr) 
+   downloadFolderImported | Nosferatu (1922) |  /data/flixy/films/Nosferatu (1922)/Nosferatu (1922) SDTV.mp4
+
+== 4. qBittorrent : torrent Nosferatu
+   Nosferatu (1922) | stalledUP | 100 % | 2.27 Go | radarr | /data/flixy/downloads/radarr
+
+== 5. Radarr : fichier de la bibliotheque
+   Nosferatu 1922 -> /data/flixy/films/Nosferatu (1922)/Nosferatu (1922) SDTV.mp4 | SDTV
