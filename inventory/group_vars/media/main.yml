@@ -5,14 +5,13 @@ docker_user_regles:
     port: "{{ ports.radarr }}"
     sources: ["{{ app_ip }}"]
 
-# Indexeur Prowlarr : Internet Archive teste le 12/11/2026, NON retenu.
-# La definition "internetarchive" existe bien dans Prowlarr 2.6.5, mais archive.org
-# ne repond pas aux requetes qui portent l'user-agent de Prowlarr (time-out apres 60 s,
-# alors que la meme requete avec curl repond en moins de 5 s). Prowlarr refuse donc
-# d'enregistrer l'indexeur. On garde la liste vide : demo de secours (import + webhook).
-# Pour reessayer plus tard :
-# prowlarr_indexers:
-#   - name: Internet Archive
-#     definition: internetarchive
-#     fields: { titleOnly: true }
-prowlarr_indexers: []
+# Indexeur Prowlarr (07/12/2026) : definition personnalisee "internetarchive-sae"
+# (roles/media_stack/files/internetarchive-sae.yml). La definition officielle
+# "internetarchive" ne marche pas : archive.org ne repond pas a l'user-agent de
+# Prowlarr (teste le 12/11 puis le 07/12, time-out de 60 s). La copie change
+# l'user-agent et ne garde que les films sous licence Creative Commons / domaine
+# public de moins de 5 Go. Voir docs/medias.md.
+prowlarr_indexers:
+  - name: Internet Archive (SAE)
+    definition: internetarchive-sae
+    fields: {}

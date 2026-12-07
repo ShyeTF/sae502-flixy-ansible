@@ -1,0 +1,99 @@
+---
+# Definition Prowlarr (Cardigann) "Internet Archive - SAE", posee par Ansible dans
+# <config prowlarr>/Definitions/Custom/. Copie de la definition officielle
+# internetarchive.yml de Prowlarr 2.6.5 avec 4 changements pour la SAE :
+#  1. user-agent fixe : archive.org ne repond pas a l'user-agent "Prowlarr/..."
+#     (time-out de 60 s), il repond tout de suite a n'importe quel autre
+#  2. seulement les items qui declarent une licence Creative Commons ou domaine
+#     public (champ licenseurl), de type movies et de 5 Go max : pas de film
+#     commercial, pas de coffret DVD de 30 Go
+#  3. titre = "Titre (annee)" pour que Radarr reconnaisse le film
+#  4. l'annee envoyee par Radarr est retiree des mots-cles (elle n'est pas dans le
+#     titre des items d'archive.org), Radarr verifie l'annee lui-meme ensuite
+id: internetarchive-sae
+name: Internet Archive (SAE)
+description: "Internet Archive limite aux films sous licence Creative Commons ou domaine public (SAE 5.02)"
+language: en-US
+type: public
+encoding: UTF-8
+links:
+  - https://archive.org/
+
+caps:
+  categorymappings:
+    - {id: movies, cat: Movies, desc: movies}
+
+  modes:
+    search: [q]
+    movie-search: [q]
+
+settings: []
+
+search:
+  headers:
+    User-Agent: ["Flixy-SAE502/1.0 (projet etudiant IUT, contact via GitHub ShyeTF)"]
+
+  paths:
+    - path: advancedsearch.php
+      response:
+        type: json
+
+  keywordsfilters:
+    - name: re_replace
+      args: ["[^a-zA-Z0-9 ]", " "]
+
+  inputs:
+    q: "{{ if .Keywords }}title:({{ re_replace .Keywords \"\\s+(18|19|20)\\d{2}\\s*$\" \"\" }}) AND {{ else }}{{ end }}format:(\"Archive BitTorrent\") AND mediatype:(movies) AND licenseurl:(*creativecommons.org*) AND item_size:[1 TO 5000000000]"
+    fl[]: "identifier,title,year,mediatype,item_size,downloads,btih,publicdate,licenseurl"
+    sort: "-downloads"
+    rows: 50
+    output: json
+
+  rows:
+    selector: response.docs
+    count:
+      selector: response.numFound
+
+  fields:
+    _id:
+      selector: identifier
+    category:
+      selector: mediatype
+    _titre:
+      selector: title
+      optional: true
+      default: "{{ .Result._id }}"
+    _annee:
+      selector: year
+      optional: true
+    title:
+      text: "{{ .Result._titre }}{{ if .Result._annee }} ({{ .Result._annee }}){{ else }}{{ end }}"
+      filters:
+        # "Sintel (2010) (2010)" -> "Sintel (2010)" quand l'annee est deja dans le titre
+        - name: re_replace
+          args: ["(\\(\\s*(18|19|20)\\d{2}\\))\\s*\\((18|19|20)\\d{2}\\)$", "$1"]
+    details:
+      text: "details/{{ .Result._id }}"
+    download:
+      text: "download/{{ .Result._id }}/{{ .Result._id }}_archive.torrent"
+    _btih:
+      selector: btih
+      optional: true
+    infohash:
+      text: "{{ .Result._btih }}"
+    date:
+      selector: publicdate
+    size:
+      selector: item_size
+    grabs:
+      selector: downloads
+      optional: true
+    seeders:
+      text: 1
+    leechers:
+      text: 1
+    downloadvolumefactor:
+      text: 0
+    uploadvolumefactor:
+      text: 1
+# json Elasticsearch

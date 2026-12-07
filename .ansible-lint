@@ -5,6 +5,8 @@ offline: true
 exclude_paths:
   - .src/
   - inventory/group_vars/all/vault.yml
+  # definition Cardigann (format Prowlarr, pas une tache Ansible), copiee telle quelle
+  - roles/media_stack/files/internetarchive-sae.yml
 skip_list:
   # les variables des roles gardent les noms des docs (radarr_root_folder, proxy_dir...)
   # et sont partagees entre roles et playbooks, pas de prefixe par role

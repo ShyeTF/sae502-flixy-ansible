@@ -12,6 +12,9 @@
     - prowlarr
     - qbittorrent
     - qbittorrent/qBittorrent
+    - prowlarr/Definitions
+    - prowlarr/Definitions/Custom
+    - radarr/scripts
 
 # --- fichiers de config avant le 1er demarrage ---
 # force: false -> poses une seule fois. Radarr, Prowlarr et qBittorrent reecrivent
@@ -84,6 +87,25 @@
     force: "{{ arr_appliquer_secrets | bool }}"
   no_log: true
 
+# archive.org ne repond pas a l'user-agent de Prowlarr : definition copiee de
+# internetarchive.yml avec un autre user-agent et un filtre sur la licence (voir docs/medias.md)
+- name: Prowlarr - definition personnalisee Internet Archive (SAE)
+  ansible.builtin.copy:
+    src: internetarchive-sae.yml
+    dest: "{{ media_compose_dir }}/prowlarr/Definitions/Custom/internetarchive-sae.yml"
+    owner: "{{ flixy_uid }}"
+    group: "{{ flixy_gid }}"
+    mode: "0640"
+  register: definition_prowlarr
+
+- name: Radarr - script de renommage des torrents archive.org (Custom Script)
+  ansible.builtin.copy:
+    src: renommer-torrent.sh
+    dest: "{{ media_compose_dir }}/radarr/scripts/renommer-torrent.sh"
+    owner: "{{ flixy_uid }}"
+    group: "{{ flixy_gid }}"
+    mode: "0755"
+
 - name: Fichier compose de la pile media
   ansible.builtin.template:
     src: compose.yml.j2
@@ -102,6 +124,14 @@
     services: "{{ cles_api.results | selectattr('changed') | map(attribute='item.dossier') | list }}"
     state: restarted
   when: cles_api is changed
+
+# Prowlarr ne relit les definitions Custom qu'au demarrage
+- name: Redemarrer Prowlarr si la definition personnalisee a change  # noqa: no-handler
+  community.docker.docker_compose_v2:
+    project_src: "{{ media_compose_dir }}"
+    services: [prowlarr]
+    state: restarted
+  when: definition_prowlarr is changed
 
 # --- attendre que les API repondent ---
 - name: Attendre l'API de Radarr

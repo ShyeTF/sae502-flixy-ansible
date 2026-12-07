@@ -16,7 +16,14 @@ radarr_url_internal: "http://radarr:{{ ports.radarr }}"
 radarr_root_folder: "{{ data_path }}/films"
 downloads_path: "{{ data_path }}/downloads"
 
-radarr_quality_profile: "HD-1080p"     # profil livre avec Radarr, recree s'il manque
+# Profil qualite des films de la SAE. Les items d'archive.org n'ont pas de qualite
+# dans leur titre ("Sintel (2010)") : Radarr les voit en "Unknown", refuses par un
+# profil HD-1080p. Profil "Films libres" : toutes les qualites, sans mise a niveau
+# (sinon Radarr relancerait des recherches en boucle).
+radarr_quality_profile: "Films libres"
+radarr_profil_qualites: "."            # regex sur le nom des qualites autorisees ("." = toutes)
+radarr_profil_upgrade: false
+radarr_profil_cutoff: 7                # Bluray-1080p, sans effet sans mise a niveau
 
 qbittorrent_category: radarr
 qbittorrent_category_path: "{{ downloads_path }}/{{ qbittorrent_category }}"
@@ -27,6 +34,20 @@ radarr_download_client:
   host: qbittorrent
   port: "{{ ports.qbittorrent }}"
   category: "{{ qbittorrent_category }}"
+
+# Custom Script de Radarr a chaque grab (voir files/renommer-torrent.sh)
+radarr_script_grab:
+  name: Renommer torrent archive.org
+  path: /config/scripts/renommer-torrent.sh
+
+# preferences qBittorrent imposees par API (le fichier .conf n'est pose qu'une fois)
+# - gestion auto des torrents : la categorie radarr range dans downloads/radarr
+# - Radarr (script de renommage) et l'hote passent sans login, rien d'autre
+qbittorrent_preferences:
+  auto_tmm_enabled: true
+  bypass_auth_subnet_whitelist_enabled: true
+  # qBittorrent stocke la liste une IP par ligne
+  bypass_auth_subnet_whitelist: "{{ media_docker_gateway }}/32\n{{ media_docker_ips.radarr }}/32"
 
 radarr_webhook:
   name: Flixy

@@ -31,3 +31,21 @@
     - qbittorrent_category in qbit_categories.json
     - qbit_categories.json[qbittorrent_category].savePath != qbittorrent_category_path
   changed_when: true
+
+- name: QBittorrent - preferences actuelles
+  ansible.builtin.uri:
+    url: "{{ qbittorrent_api }}/app/preferences"
+    return_content: true
+  register: qbit_prefs
+  changed_when: false
+
+- name: QBittorrent - imposer les preferences (gestion auto, liste blanche)
+  ansible.builtin.uri:
+    url: "{{ qbittorrent_api }}/app/setPreferences"
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: "{{ qbittorrent_preferences | to_json }}"
+  when: qbit_prefs.json | dict2items | selectattr('key', 'in', qbittorrent_preferences.keys() | list)
+        | items2dict != qbittorrent_preferences
+  changed_when: true

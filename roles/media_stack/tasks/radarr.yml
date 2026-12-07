@@ -50,7 +50,7 @@
       register: profil_modele
       no_log: true
 
-    # on autorise les qualites (et groupes) en 1080p, coupure sur Bluray-1080p (id 7)
+    # qualites (et groupes) dont le nom correspond a radarr_profil_qualites, ordre du modele garde
     - name: Radarr - creer le profil
       ansible.builtin.uri:
         url: "{{ radarr_api }}/qualityprofile"
@@ -61,19 +61,19 @@
         body: >-
           {{ profil_modele.json | combine({
                'name': radarr_quality_profile,
-               'upgradeAllowed': true,
-               'cutoff': 7,
-               'items':
-                 (profil_modele.json['items'] | selectattr('quality', 'defined') | selectattr('quality.name', 'search', '1080p')
-                   | map('combine', {'allowed': true}) | list)
-                 + (profil_modele.json['items'] | selectattr('quality', 'defined') | rejectattr('quality.name', 'search', '1080p')
-                   | map('combine', {'allowed': false}) | list)
-                 + (profil_modele.json['items'] | selectattr('quality', 'undefined') | selectattr('name', 'search', '1080p')
-                   | map('combine', {'allowed': true}) | list)
-                 + (profil_modele.json['items'] | selectattr('quality', 'undefined') | rejectattr('name', 'search', '1080p')
-                   | map('combine', {'allowed': false}) | list)
+               'upgradeAllowed': radarr_profil_upgrade | bool,
+               'cutoff': radarr_profil_cutoff,
+               'items': profil_items
              }) }}
         status_code: [200, 201]
+      vars:
+        profil_items: >-
+          {%- set l = [] -%}
+          {%- for it in profil_modele.json['items'] -%}
+          {%- set nom = it.quality.name if it.quality is defined else it.name -%}
+          {%- set _ = l.append(it | combine({'allowed': (nom is search(radarr_profil_qualites))})) -%}
+          {%- endfor -%}
+          {{ l }}
       changed_when: true
       no_log: true
 
@@ -150,3 +150,21 @@
 
 # le webhook vers l'api Flixy est dans webhook.yml : il est pose a la fin de
 # deploy.yml, une fois l'api et nginx demarres (Radarr teste l'URL meme avec forceSave)
+
+# --- script au grab : renomme le torrent archive.org en "Titre (annee)" ---
+- name: Radarr - Custom Script au grab
+  ansible.builtin.include_tasks: provider.yml
+  vars:
+    p_api: "{{ radarr_api }}"
+    p_cle: "{{ vault_radarr_api_key }}"
+    p_endpoint: notification
+    p_nom: "{{ radarr_script_grab.name }}"
+    p_schema: CustomScript
+    p_champs:
+      onGrab: true
+      onDownload: false
+      onUpgrade: false
+      onMovieDelete: false
+      onMovieFileDelete: false
+    p_fields:
+      path: "{{ radarr_script_grab.path }}"
